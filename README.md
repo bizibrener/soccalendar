@@ -9,6 +9,7 @@ served statically by GitHub Pages. Subscribe once in Google/Apple Calendar and f
 ```
 rankings.py                   # team weights + threshold — the only file you edit
 providers/football_data.py    # fetches matches from football-data.org
+providers/espn_copa.py        # fetches Barcelona/Real Madrid Copa del Rey games from ESPN
 build.py                      # filter by rating -> docs/calendar.ics
 .github/workflows/build.yml   # runs daily, commits the updated .ics
 docs/calendar.ics             # the generated feed (served by GitHub Pages)

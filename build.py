@@ -14,6 +14,7 @@ from rankings import (
     EXCLUDED_COMPETITIONS, COMPETITION_BONUS,
 )
 from providers.football_data import fetch_matches
+from providers.espn_copa import fetch_matches as fetch_copa_matches
 
 OUT_PATH = os.path.join(os.path.dirname(__file__), "docs", "calendar.ics")
 CALENDAR_NAME = "Good Soccer Games"
@@ -46,7 +47,7 @@ def _summary(m) -> str:
 
 
 def build() -> int:
-    matches = fetch_matches(DAYS_AHEAD, DAYS_BEHIND)
+    matches = fetch_matches(DAYS_AHEAD, DAYS_BEHIND) + fetch_copa_matches(DAYS_AHEAD, DAYS_BEHIND)
     good = [m for m in matches if _is_good(m)]
 
     # de-dupe by football-data match id (stable, so re-runs update instead of duplicating)
